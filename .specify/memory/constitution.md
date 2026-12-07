@@ -1,16 +1,13 @@
 <!--
 SYNC IMPACT REPORT
-Version change: placeholder -> 1.0.0
-Modified principles: none (initial project-specific constitution)
-Added sections:
-- Execucao 100% Local
-- Resiliencia
-- Test-First
-- Simplicidade Tecnica
-- Idioma do Codigo e das Mensagens
-- Restricoes Tecnicas
-- Fluxo de Desenvolvimento
-- Governance
+Version change: 1.0.0 -> 2.0.0
+Modified principles:
+- I. Execucao 100% Local -> I. Execucao Local e Escopo da IA
+- Restricoes Tecnicas: remove a proibicao de envio automatizado pelo WhatsApp
+Added principles:
+- VI. Seguranca de Envio
+- VII. Validacao Monetaria
+Added sections: none
 Removed sections: none
 Follow-up TODOs: none
 -->
@@ -19,12 +16,13 @@ Follow-up TODOs: none
 
 ## Core Principles
 
-### I. Execucao 100% Local
+### I. Execucao Local e Escopo da IA
 
 Todos os dados de produtos, incluindo nomes, precos e links de afiliado, DEVEM ser processados
 integralmente em ambiente local. Nenhum dado do produto ou link PODERA ser enviado a uma
 IA em nuvem. A unica integracao de IA autorizada para esta versao DEVE usar o Ollama em
-`localhost`.
+`localhost`. A IA DEVE limitar-se a extrair informacoes do produto e redigir mensagens;
+ela NAO DEVE calcular valores monetarios.
 
 ### II. Resiliencia
 
@@ -50,18 +48,35 @@ Codigo-fonte, nomes de arquivos, metodos, classes, variaveis e mensagens voltada
 usuario DEVEM usar portugues do Brasil. Os identificadores tecnicos de codigo DEVEM usar
 ingles, conforme as convencoes da linguagem e da plataforma.
 
+### VI. Seguranca de Envio
+
+Toda automacao de envio de mensagens DEVE disponibilizar um modo dry-run e aplicar um
+limite de taxa obrigatorio aos envios reais. Nenhum envio automatizado PODERA contornar
+esse limite. A Evolution API usa uma sessao do WhatsApp Web; portanto, essas protecoes
+SAO obrigatorias para reduzir o risco de bloqueio do numero por excesso de velocidade ou
+volume.
+
+### VII. Validacao Monetaria
+
+Qualquer valor monetario usado em mensagens ou no processamento de produtos DEVE ser
+calculado ou validado por codigo deterministico. Valores extraidos ou redigidos pela IA
+NAO DEVEM ser tratados como confiaveis sem essa validacao.
+
 ## Restricoes Tecnicas
 
 - A plataforma principal DEVE ser .NET 8.
 - A camada de IA DEVE acessar somente o Ollama em localhost.
 - O resultado principal DEVE permanecer disponivel localmente no arquivo `messages.txt`.
-- Nao DEVE haver envio automatico de mensagens ao WhatsApp ou integracao com o Mercado Livre.
+- Automacoes de envio pelo WhatsApp, inclusive por meio da Evolution API, DEVEM cumprir o
+  principio de Seguranca de Envio.
+- A integracao com o Mercado Livre continua proibida.
 
 ## Fluxo de Desenvolvimento
 
 - Testes unitarios xUnit precedem a implementacao das regras de parsing e formatacao.
 - Mudancas devem ser pequenas, diretamente relacionadas ao requisito e verificaveis por testes.
 - Tratamento de falha deve preservar o processamento do lote e registrar a causa.
+- Regras de valores monetarios, modo dry-run e limites de taxa DEVEM ser verificaveis por testes.
 - A complexidade adicional exige justificacao por um requisito ou criterio de aceite mensuravel.
 
 ## Governance
@@ -81,6 +96,6 @@ O versionamento segue SemVer:
 
 Toda especificacao, plano e tarefa DEVE declarar ou demonstrar conformidade com os principios
 antes da conclusao. As revisoes devem verificar privacidade local, resiliencia do lote,
-test-first, simplicidade e uso consistente do idioma.
+test-first, simplicidade, uso consistente do idioma, validacao monetaria e protecoes de envio.
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-26 | **Last Amended**: 2026-11-26
+**Version**: 2.0.0 | **Ratified**: 2026-11-26 | **Last Amended**: 2026-11-29
